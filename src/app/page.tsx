@@ -3,6 +3,8 @@ import Navbar from "@/components/Navbar";
 import NextMatch from "@/components/NextMatch";
 import LatestResults from "@/components/LatestResults";
 
+export const dynamic = "force-dynamic";
+
 export default async function Home() {
   return (
     <main className="min-h-screen bg-slate-950 text-white">

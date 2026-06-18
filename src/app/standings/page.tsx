@@ -1,6 +1,8 @@
 import Navbar from "@/components/Navbar";
 import { getStandings } from "@/lib/standings";
 
+export const dynamic = "force-dynamic";
+
 export default async function StandingsPage() {
   const data = await getStandings();
 

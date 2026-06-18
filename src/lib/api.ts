@@ -1,23 +1,20 @@
 const API_URL = "https://api.football-data.org/v4";
 
 export async function getWorldCupMatches() {
-  const response = await fetch(
-    `${API_URL}/competitions/WC/matches`,
-    {
-      headers: {
-        "X-Auth-Token": process.env.FOOTBALL_API_KEY!,
-      },
-      next: {
-        revalidate: 3600,
-      },
+  try {
+    const res = await fetch(API_URL, {
+      next: { revalidate: 300 },
+    });
+
+    if (!res.ok) {
+      return { matches: [] };
     }
-  );
 
-  if (!response.ok) {
-    throw new Error("Failed to fetch matches");
+    return await res.json();
+  } catch (error) {
+    console.error("Match API Error:", error);
+    return { matches: [] };
   }
-
-  return response.json();
 }
 
 export async function getMatch(id: string) {
