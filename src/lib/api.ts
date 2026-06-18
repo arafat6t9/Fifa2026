@@ -1,34 +1,60 @@
 const API_URL = "https://api.football-data.org/v4";
 
+const headers = {
+  "X-Auth-Token": process.env.FOOTBALL_API_KEY!,
+};
+
 export async function getWorldCupMatches() {
   try {
-    const res = await fetch(API_URL, {
-      next: { revalidate: 300 },
-    });
+    const response = await fetch(
+      `${API_URL}/competitions/WC/matches`,
+      {
+        headers,
+        next: {
+          revalidate: 300,
+        },
+      }
+    );
 
-    if (!res.ok) {
-      return { matches: [] };
+    if (!response.ok) {
+      console.error(
+        "Football API Error:",
+        response.status
+      );
+
+      return {
+        matches: [],
+      };
     }
 
-    return await res.json();
+    return await response.json();
   } catch (error) {
-    console.error("Match API Error:", error);
-    return { matches: [] };
+    console.error(error);
+
+    return {
+      matches: [],
+    };
   }
 }
 
 export async function getMatch(id: string) {
-  const response = await fetch(
-    `https://api.football-data.org/v4/matches/${id}`,
-    {
-      headers: {
-        "X-Auth-Token": process.env.FOOTBALL_API_KEY!,
-      },
-      next: {
-        revalidate: 60,
-      },
-    }
-  );
+  try {
+    const response = await fetch(
+      `${API_URL}/matches/${id}`,
+      {
+        headers,
+        next: {
+          revalidate: 60,
+        },
+      }
+    );
 
-  return response.json();
+    if (!response.ok) {
+      return null;
+    }
+
+    return await response.json();
+  } catch {
+    return null;
+  }
 }
