@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import { getMatch } from "@/lib/api";
 import { countryCodes } from "@/lib/countries";
 import Image from "next/image";
+export const dynamic = "force-dynamic";
 
 export default async function MatchPage({
   params,

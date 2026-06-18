@@ -3,6 +3,7 @@ import { getWorldCupMatches } from "@/lib/api";
 import { countryCodes } from "@/lib/countries";
 import Image from "next/image";
 import Link from "next/link";
+export const dynamic = "force-dynamic";
 
 export const revalidate = 30;
 
